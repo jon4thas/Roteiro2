@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Meu Sistema Flask{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Flask<span>App</span></div>
+            <ul>
+                <li><a href="{{ url_for('homepage') }}" {% if request.endpoint == 'homepage' %}class="active"{% endif %}>Home</a></li>
+                <li><a href="{{ url_for('sobre') }}" {% if request.endpoint == 'sobre' %}class="active"{% endif %}>Sobre</a></li>
+                <li><a href="{{ url_for('cadastro') }}" {% if request.endpoint == 'cadastro' %}class="active"{% endif %}>Cadastro</a></li>
+                <li><a href="{{ url_for('listagem') }}" {% if request.endpoint == 'listagem' %}class="active"{% endif %}>Alunos</a></li>
+                <li><a href="{{ url_for('contato') }}" {% if request.endpoint == 'contato' %}class="active"{% endif %}>Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <footer>
+        <p>&copy; 2026 Projeto Técnico - Desenvolvimento de Sistemas</p>
+    </footer>
+</body>
+</html>

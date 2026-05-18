@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Meu Sistema Flask - Home{% endblock %}
+
+{% block content %}
+<main class="container">
+    <section class="hero">
+        <h1>Bem-vindo ao nosso Sistema Web</h1>
+        <p>Este é um projeto exemplo desenvolvido para o curso de Desenvolvimento de Sistemas, utilizando Python, Flask e CSS moderno.</p>
+        <div class="actions">
+            <a href="{{ url_for('cadastro') }}" class="btn btn-primary">Cadastrar Aluno</a>
+            <a href="{{ url_for('listagem') }}" class="btn btn-secondary">Ver Alunos</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="card">
+            <h3>Produtividade</h3>
+            <p>O Flask permite o desenvolvimento ágil de aplicações robustas.</p>
+        </div>
+        <div class="card">
+            <h3>Escalabilidade</h3>
+            <p>Estrutura modular para crescer conforme a necessidade do projeto.</p>
+        </div>
+        <div class="card">
+            <h3>Simplicidade</h3>
+            <p>Código limpo e fácil manutenção para o desenvolvedor.</p>
+        </div>
+    </section>
+</main>
+{% endblock %}

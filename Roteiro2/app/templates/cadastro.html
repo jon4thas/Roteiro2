@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Meu Sistema Flask - Cadastro de Aluno{% endblock %}
+
+{% block content %}
+<main class="container">
+    <section class="page-header">
+        <h1>Cadastro de Aluno</h1>
+        <p>Preencha os dados para matricular um novo aluno na Unidade Curricular.</p>
+    </section>
+
+    <div class="form-wrapper">
+        <form method="POST" action="{{ url_for('cadastro') }}">
+            {{ form.hidden_tag() }}
+
+            <div class="form-group">
+                {{ form.nome.label }}
+                {{ form.nome(placeholder='Nome completo') }}
+                {% if form.nome.errors %}
+                    <span class="form-error">{{ form.nome.errors[0] }}</span>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                {{ form.email.label }}
+                {{ form.email(placeholder='exemplo@email.com') }}
+                {% if form.email.errors %}
+                    <span class="form-error">{{ form.email.errors[0] }}</span>
+                {% endif %}
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    {{ form.idade.label }}
+                    {{ form.idade(placeholder='Ex: 17') }}
+                    {% if form.idade.errors %}
+                        <span class="form-error">{{ form.idade.errors[0] }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    {{ form.sexo.label }}
+                    {{ form.sexo() }}
+                    {% if form.sexo.errors %}
+                        <span class="form-error">{{ form.sexo.errors[0] }}</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    {{ form.matricula.label }}
+                    {{ form.matricula(placeholder='Ex: 2026001') }}
+                    {% if form.matricula.errors %}
+                        <span class="form-error">{{ form.matricula.errors[0] }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    {{ form.cpf.label }}
+                    {{ form.cpf(placeholder='000.000.000-00') }}
+                    {% if form.cpf.errors %}
+                        <span class="form-error">{{ form.cpf.errors[0] }}</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-actions">
+                {{ form.submit(class='btn btn-primary') }}
+                <a href="{{ url_for('listagem') }}" class="btn btn-secondary">Ver Alunos</a>
+            </div>
+        </form>
+    </div>
+</main>
+{% endblock %}

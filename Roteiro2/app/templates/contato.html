@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Meu Sistema Flask - Contato{% endblock %}
+
+{% block content %}
+<main class="container">
+    <section class="page-header">
+        <h1>Entre em Contato</h1>
+        <p>Dúvidas sobre o projeto ou suporte técnico? Utilize os canais abaixo.</p>
+    </section>
+
+    <div class="contact-grid">
+        <div class="contact-card">
+            <div class="icon">📧</div>
+            <h3>E-mail</h3>
+            <p>suporte.aluno@escola.com</p>
+        </div>
+        <div class="contact-card">
+            <div class="icon">📞</div>
+            <h3>Telefone</h3>
+            <p>(11) 98765-4321</p>
+        </div>
+        <div class="contact-card">
+            <div class="icon">📍</div>
+            <h3>Laboratório</h3>
+            <p>Bloco C - Sala 204</p>
+        </div>
+    </div>
+</main>
+{% endblock %}
